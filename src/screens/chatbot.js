@@ -9,12 +9,12 @@ import { playClick } from '../modules/sounds.js';
 import { getState } from '../store/state.js';
 
 const chatScenarios = [
-  { id: 'greet', label: '👋 Greetings', labelHi: '👋 अभिवादन', labelOd: '👋 ଅଭିବାଦନ' },
-  { id: 'intro', label: '🧑 Introduction', labelHi: '🧑 परिचय', labelOd: '🧑 ପରିଚୟ' },
-  { id: 'shop', label: '🛒 Shopping', labelHi: '🛒 खरीदारी', labelOd: '🛒 କିଣିବା' },
-  { id: 'travel', label: '✈️ Travel', labelHi: '✈️ यात्रा', labelOd: '✈️ ଭ୍ରମଣ' },
-  { id: 'job', label: '💼 Job Interview', labelHi: '💼 इंटरव्यू', labelOd: '💼 ସାକ୍ଷାତକାର' },
-  { id: 'free', label: '💬 Free Chat', labelHi: '💬 फ्री चैट', labelOd: '💬 ଫ୍ରି ଚାଟ' },
+  { id: 'greet', label: '👋 Greetings' },
+  { id: 'intro', label: '🧑 Introduction' },
+  { id: 'shop', label: '🛒 Shopping' },
+  { id: 'travel', label: '✈️ Travel' },
+  { id: 'job', label: '💼 Job Interview' },
+  { id: 'free', label: '💬 Free Chat' },
 ];
 
 const botResponses = {

@@ -8,14 +8,11 @@ const grammarRules = [
     pattern: /\bi is\b/gi,
     fix: 'I am',
     explanation: 'Use "am" with "I", not "is".',
-    explanationHi: '"I" के साथ "am" का उपयोग करें, "is" नहीं।',
-    explanationOd: '"I" ସହ "am" ବ୍ୟବହାର କରନ୍ତୁ, "is" ନୁହେଁ।',
   },
   {
     pattern: /\bhe am\b/gi,
     fix: 'he is',
     explanation: 'Use "is" with "he", not "am".',
-    explanationHi: '"he" के साथ "is" का उपयोग करें।',
   },
   {
     pattern: /\bshe am\b/gi,
@@ -26,7 +23,6 @@ const grammarRules = [
     pattern: /\bthey is\b/gi,
     fix: 'they are',
     explanation: 'Use "are" with "they", not "is".',
-    explanationHi: '"they" के साथ "are" का उपयोग करें।',
   },
   {
     pattern: /\bwe is\b/gi,
@@ -42,7 +38,6 @@ const grammarRules = [
     pattern: /\bhe have\b/gi,
     fix: 'he has',
     explanation: 'Use "has" with "he/she/it", not "have".',
-    explanationHi: '"he/she/it" के साथ "has" का उपयोग करें।',
   },
   {
     pattern: /\bshe have\b/gi,
@@ -68,7 +63,6 @@ const grammarRules = [
     pattern: /\bhe go\b(?!es|ing|ne)/gi,
     fix: 'he goes',
     explanation: 'Add "es" to verbs with "he/she/it". "he goes" not "he go".',
-    explanationHi: '"he/she/it" के साथ क्रिया में "es" जोड़ें।',
   },
   {
     pattern: /\bshe go\b(?!es|ing|ne)/gi,
@@ -79,7 +73,6 @@ const grammarRules = [
     pattern: /\ba apple\b/gi,
     fix: 'an apple',
     explanation: 'Use "an" before words starting with a vowel sound.',
-    explanationHi: 'स्वर ध्वनि से शुरू होने वाले शब्दों से पहले "an" का उपयोग करें।',
   },
   {
     pattern: /\ba orange\b/gi,
@@ -95,7 +88,6 @@ const grammarRules = [
     pattern: /\bmore better\b/gi,
     fix: 'better',
     explanation: '"better" already means "more good". Don\'t use "more" with it.',
-    explanationHi: '"better" का मतलब पहले से "more good" है। इसके साथ "more" का उपयोग न करें।',
   },
   {
     pattern: /\bmore faster\b/gi,
@@ -106,14 +98,11 @@ const grammarRules = [
     pattern: /\bmyself name\b/gi,
     fix: 'my name',
     explanation: 'Say "my name" not "myself name".',
-    explanationHi: '"myself name" नहीं, "my name" कहें।',
-    explanationOd: '"myself name" ନୁହେଁ, "my name" କୁହନ୍ତୁ।',
   },
   {
     pattern: /\bi am go\b/gi,
     fix: 'I am going',
     explanation: 'After "am/is/are", use the "-ing" form. "I am going" not "I am go".',
-    explanationHi: '"am/is/are" के बाद "-ing" रूप का उपयोग करें।',
   },
 ];
 
@@ -130,8 +119,6 @@ export function checkGrammar(text) {
           found: match[0],
           suggestion: rule.fix,
           explanation: rule.explanation,
-          explanationHi: rule.explanationHi || rule.explanation,
-          explanationOd: rule.explanationOd || rule.explanation,
         });
         correctedText = correctedText.replace(rule.pattern, rule.fix);
       }

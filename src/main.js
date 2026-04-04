@@ -46,10 +46,7 @@ export function goBack() {
 }
 
 // Get localized text
-export function t(enText, hiText, odText) {
-  const lang = getState().user.nativeLang;
-  if (lang === 'hi' && hiText) return hiText;
-  if (lang === 'od' && odText) return odText;
+export function t(enText) {
   return enText;
 }
 
