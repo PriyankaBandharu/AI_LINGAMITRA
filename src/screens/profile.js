@@ -10,7 +10,7 @@ import { showModal, showToast } from '../modules/gamification.js';
 export function renderProfile(container) {
   const state = getState();
   const accuracy = getOverallAccuracy();
-  const langNames = { hi: 'हिन्दी (Hindi)', od: 'ଓଡ଼ିଆ (Odia)' };
+  const langNames = { en: 'English', hi: 'Hindi', od: 'Odia' };
   
   container.innerHTML = `
     <div class="screen">
@@ -101,17 +101,31 @@ export function renderProfile(container) {
         </div>
       </div>
       
-      <!-- Danger Zone -->
+      <!-- Account -->
       <div class="section-header mb-md">
-        <span class="section-title" style="color: var(--color-accent-red);">${t('Danger Zone', 'खतरनाक क्षेत्र', 'ବିପଦ କ୍ଷେତ୍ର')}</span>
+        <span class="section-title">Account</span>
       </div>
-      <button class="btn btn-danger btn-block" id="btn-reset">
-        🗑️ ${t('Reset All Progress', 'सारी प्रगति मिटाएं', 'ସମସ୍ତ ଉନ୍ନତି ରିସେଟ୍ କରନ୍ତୁ')}
-      </button>
+      
+      <div class="settings-group mb-xl">
+        <div class="settings-item" id="btn-logout" style="cursor: pointer;">
+          <div class="settings-item-left">
+            <span class="settings-item-icon">🚪</span>
+            <span class="settings-item-label">Log Out</span>
+          </div>
+          <span class="settings-item-value" style="color: var(--color-accent-orange);">→</span>
+        </div>
+        <div class="settings-item" id="btn-reset" style="cursor: pointer;">
+          <div class="settings-item-left">
+            <span class="settings-item-icon">🗑️</span>
+            <span class="settings-item-label" style="color: var(--color-accent-red);">Reset All Progress</span>
+          </div>
+          <span class="settings-item-value" style="color: var(--color-accent-red);">→</span>
+        </div>
+      </div>
       
       <div style="text-align: center; margin-top: var(--space-3xl); color: var(--color-text-dim); font-size: var(--font-size-xs);">
         <p>LingoMitra v1.0.0</p>
-        <p>${t('Made with ❤️ for Indian learners', '❤️ के साथ भारतीय शिक्षार्थियों के लिए बनाया', '❤️ ସହ ଭାରତୀୟ ଶିକ୍ଷାର୍ଥୀଙ୍କ ପାଇଁ ତିଆରି')}</p>
+        <p>Made with ❤️ for learners</p>
       </div>
     </div>
   `;
@@ -134,15 +148,28 @@ export function renderProfile(container) {
     document.getElementById('speech-toggle')?.classList.toggle('active');
   });
   
+  // Logout
+  document.getElementById('btn-logout')?.addEventListener('click', () => {
+    showModal({
+      icon: '🚪',
+      title: 'Log Out?',
+      text: 'Are you sure you want to log out? Your progress will be saved.',
+      buttons: [
+        { label: 'Cancel', class: 'btn-outline' },
+        { label: 'Log Out', class: 'btn-danger', action: () => { resetProgress(); navigate('onboarding'); } },
+      ],
+    });
+  });
+  
   // Reset
   document.getElementById('btn-reset')?.addEventListener('click', () => {
     showModal({
       icon: '⚠️',
-      title: t('Reset Progress?', 'प्रगति मिटाएं?', 'ଉନ୍ନତି ରିସେଟ୍?'),
-      text: t('This will delete all your progress, XP, streaks, and badges. This cannot be undone!', 'यह आपकी सारी प्रगति मिटा देगा।', 'ଏହା ଆପଣଙ୍କ ସମସ୍ତ ଉନ୍ନତି ଲିଭାଇ ଦେବ।'),
+      title: 'Reset Progress?',
+      text: 'This will delete all your progress, XP, streaks, and badges. This cannot be undone!',
       buttons: [
-        { label: t('Cancel', 'रद्द', 'ବାତିଲ'), class: 'btn-outline' },
-        { label: t('Reset', 'मिटाएं', 'ରିସେଟ୍'), class: 'btn-danger', action: () => { resetProgress(); navigate('onboarding'); } },
+        { label: 'Cancel', class: 'btn-outline' },
+        { label: 'Reset', class: 'btn-danger', action: () => { resetProgress(); navigate('onboarding'); } },
       ],
     });
   });

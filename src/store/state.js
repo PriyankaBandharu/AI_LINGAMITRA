@@ -8,7 +8,7 @@ const defaultState = {
   // User profile
   user: {
     name: '',
-    nativeLang: '', // 'hi' or 'od'
+    nativeLang: 'en',
     onboarded: false,
     createdAt: null,
   },

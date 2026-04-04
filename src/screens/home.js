@@ -10,11 +10,11 @@ import { playClick } from '../modules/sounds.js';
 
 export function renderHome(container) {
   const state = getState();
-  const lang = state.user.nativeLang || 'en';
+
   const allLessons = getAllLessons();
   const progress = xpProgress();
   const xpNeeded = xpToNextLevel();
-  const motivation = getRandomMotivation(lang);
+  const motivation = getRandomMotivation();
   const accuracy = getOverallAccuracy();
   
   // Find next uncompleted lesson
@@ -29,17 +29,15 @@ export function renderHome(container) {
   // Greetings based on time
   const hour = new Date().getHours();
   let greeting = 'Good evening';
-  let greetingHi = 'शुभ संध्या';
-  let greetingOd = 'ଶୁଭ ସନ୍ଧ୍ୟା';
-  if (hour < 12) { greeting = 'Good morning'; greetingHi = 'सुप्रभात'; greetingOd = 'ସୁପ୍ରଭାତ'; }
-  else if (hour < 17) { greeting = 'Good afternoon'; greetingHi = 'शुभ दोपहर'; greetingOd = 'ଶୁଭ ଅପରାହ୍ଣ'; }
+  if (hour < 12) { greeting = 'Good morning'; }
+  else if (hour < 17) { greeting = 'Good afternoon'; }
   
   container.innerHTML = `
     <div class="screen">
       <!-- Hero Section -->
       <div class="home-hero">
         <div class="home-hero-emoji">🦉</div>
-        <div class="home-greeting">${t(greeting, greetingHi, greetingOd)}, ${state.user.name || 'Learner'}!</div>
+        <div class="home-greeting">${greeting}, ${state.user.name || 'Learner'}!</div>
         <div class="home-motivation">${motivation}</div>
       </div>
       
